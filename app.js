@@ -310,8 +310,9 @@ class NoteRenderer {
   }
 
   lineHeight() {
-    // Scales with viewport so the same physical writing motion feels right.
-    return Math.round(Math.min(Math.max(44, window.innerWidth / 14), 84));
+    // Scales with viewport; kept small so several lines are visible at once.
+    // Cell width, glyph size and stroke width all derive from this.
+    return Math.round(Math.min(Math.max(34, window.innerWidth / 18), 60));
   }
 }
 
