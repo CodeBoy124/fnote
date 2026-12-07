@@ -359,4 +359,14 @@ window.matchMedia('(prefers-color-scheme: dark)')
   .addEventListener('change', () => renderer.render(model));
 
 renderer.render(model);
+
+// ---------------------------------------------------------------------------
+// PWA: register the service worker (needs http(s); silently skipped on file://)
+// ---------------------------------------------------------------------------
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(err => {
+    console.warn('Service worker registration failed:', err);
+  });
+}
 })();

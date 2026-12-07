@@ -1,0 +1,19 @@
+{
+  "name": "fnote",
+  "short_name": "fnote",
+  "description": "Handwritten notes in the browser",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdfdfb",
+  "theme_color": "#4a6fa5",
+  "icons": [
+    {
+      "src": "icon-100.png",
+      "sizes": "100x100",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
