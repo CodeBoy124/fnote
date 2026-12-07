@@ -149,6 +149,8 @@
       this.rect = null;
       this.downTime = 0;
 
+      padCanvas.addEventListener("touchstart", (e) => e.preventDefault());
+      padCanvas.addEventListener("touchend", (e) => e.preventDefault());
       padCanvas.addEventListener("pointerdown", (e) => this.down(e));
       padCanvas.addEventListener("pointermove", (e) => this.move(e));
       padCanvas.addEventListener("pointerup", (e) => this.up(e));
