@@ -342,6 +342,13 @@
       if (autoscroll) this.scrollEl.scrollTop = this.scrollEl.scrollHeight;
     }
 
+    download() {
+      let link = document.createElement("a");
+      link.download = "notes.png";
+      link.href = this.canvas.toDataURL();
+      link.click();
+    }
+
     lineHeight() {
       // Scales with viewport; kept small so several lines are visible at once.
       // Cell width, glyph size and stroke width all derive from this.
@@ -391,6 +398,9 @@
       renderer.render(model);
     }
   });
+  document
+    .getElementById("btn-download")
+    .addEventListener("click", () => renderer.download());
 
   window.addEventListener("keydown", (e) => {
     if (
