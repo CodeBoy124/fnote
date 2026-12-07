@@ -1,43 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no"
+    />
+    <title>fnote</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#4a6fa5" />
+    <!-- iOS standalone support -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="fnote" />
+    <link rel="apple-touch-icon" href="icon-100.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-  <title>fnote</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#4a6fa5">
-  <!-- iOS standalone support -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="fnote">
-  <link rel="apple-touch-icon" href="icon-100.png">
-  <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-  <div id="note-scroll">
-    <canvas id="note"></canvas>
-  </div>
-
-  <div id="controls">
-    <div class="btn-col">
-      <button id="btn-space">space</button>
-      <button id="btn-backspace" title="Backspace (Backspace / Ctrl+Z)">backspace</button>
-      <button id="btn-newline" title="New line (Enter)">&#9166;</button>
-      <button id="btn-clear">clear</button>
+  <body>
+    <div id="note-scroll">
+      <canvas id="note"></canvas>
     </div>
 
-    <div id="pad-wrap">
-      <canvas id="pad"></canvas>
+    <div id="controls">
+      <div class="btn-col">
+        <button id="btn-newline" title="New line (Enter)">&#9166;</button>
+        <button id="btn-backspace" title="Backspace (Backspace / Ctrl+Z)">
+          backspace
+        </button>
+        <button id="btn-clear">clear</button>
+      </div>
+
+      <div id="pad-wrap">
+        <canvas id="pad"></canvas>
+      </div>
+
+      <div class="btn-col"></div>
     </div>
 
-    <div class="btn-col">
-    </div>
-  </div>
-
-  <script src="app.js"></script>
-</body>
-
+    <script src="app.js"></script>
+  </body>
 </html>
