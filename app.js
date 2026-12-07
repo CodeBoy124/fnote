@@ -233,9 +233,10 @@ class NoteRenderer {
   constructor(canvas, scrollEl) {
     this.canvas = canvas;
     this.scrollEl = scrollEl;
+    this.caretOn = true;
   }
 
-  render(model) {
+  render(model, { autoscroll = true } = {}) {
     const lineH = this.lineHeight();
     const cellW = lineH * 0.6;
     const cols = Math.max(1, Math.floor((this.canvas.clientWidth - NOTE_PAD * 2) / cellW));
@@ -248,9 +249,15 @@ class NoteRenderer {
       lines[lines.length - 1].push(g);
     }
 
+    // Cursor cell: where the next glyph would land (wraps like a glyph would).
+    let curLine = lines.length - 1;
+    let curCol = lines[curLine].length;
+    if (curCol >= cols) { curLine++; curCol = 0; }
+    const totalLines = Math.max(lines.length, curLine + 1);
+
     // Grow the canvas to fit the content (min: fill the viewport area).
     const minH = this.scrollEl.clientHeight;
-    const contentH = NOTE_PAD * 2 + lines.length * lineH;
+    const contentH = NOTE_PAD * 2 + totalLines * lineH;
     const height = Math.max(minH, contentH);
     this.canvas.style.height = height + 'px';
 
@@ -258,6 +265,7 @@ class NoteRenderer {
     ctx.clearRect(0, 0, this.canvas.clientWidth, height);
     const ink = cssVar('--ink');
     const faint = cssVar('--faint');
+    const accent = cssVar('--accent');
     const glyphScale = lineH * 0.78 / CANON;
     const baseWidth = Math.max(1.5, lineH * 0.055);
 
@@ -284,8 +292,21 @@ class NoteRenderer {
       });
     });
 
+    // Blinking caret: underline under the cursor cell.
+    if (this.caretOn) {
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = Math.max(2, lineH * 0.04);
+      ctx.lineCap = 'round';
+      const cx = NOTE_PAD + curCol * cellW;
+      const cy = NOTE_PAD + curLine * lineH + lineH * 0.85;
+      ctx.beginPath();
+      ctx.moveTo(cx + ctx.lineWidth, cy);
+      ctx.lineTo(cx + cellW - ctx.lineWidth, cy);
+      ctx.stroke();
+    }
+
     // Autoscroll to keep the cursor visible.
-    this.scrollEl.scrollTop = this.scrollEl.scrollHeight;
+    if (autoscroll) this.scrollEl.scrollTop = this.scrollEl.scrollHeight;
   }
 
   lineHeight() {
@@ -357,6 +378,17 @@ new ResizeObserver(() => renderer.render(model))
   .observe(document.getElementById('note-scroll'));
 window.matchMedia('(prefers-color-scheme: dark)')
   .addEventListener('change', () => renderer.render(model));
+
+// Blink the caret. Blink ticks don't autoscroll, so reviewing earlier lines
+// by scrolling up isn't fought every half-second. With reduced motion
+// requested, the caret stays solid.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (!reducedMotion.matches) {
+  setInterval(() => {
+    renderer.caretOn = !renderer.caretOn;
+    renderer.render(model, { autoscroll: false });
+  }, 530);
+}
 
 renderer.render(model);
 

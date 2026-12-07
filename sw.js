@@ -1,6 +1,6 @@
 /* fnote service worker — cache-first app shell for offline use.
    Bump CACHE_VERSION whenever index.html / style.css / app.js change. */
-const CACHE_VERSION = "fnote-v1";
+const CACHE_VERSION = "fnote-v2";
 const ASSETS = [
   "./",
   "./index.html",
