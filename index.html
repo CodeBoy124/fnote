@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>fnote</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="note-scroll">
+    <canvas id="note"></canvas>
+  </div>
+
+  <div id="controls">
+    <button id="btn-backspace" title="Backspace (Backspace / Ctrl+Z)">&#9004;</button>
+
+    <div id="pad-wrap">
+      <canvas id="pad"></canvas>
+    </div>
+
+    <div id="btn-col">
+      <button id="btn-space">space</button>
+      <button id="btn-newline" title="New line (Enter)">&#9166;</button>
+      <button id="btn-clear">clear</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
